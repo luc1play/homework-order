@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework question order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff8f5,#2a201c);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5e5450,#c9b8b1);--line:light-dark(#efc9bf,#4a3a34);--teal:light-dark(#0d7680,#5cc3cc);--claret:light-dark(#990f3d,#ff8fb1);--on:light-dark(#fff,#0f1d1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:28px 16px 40px}
+h1{font-weight:800;font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 0 10px}
+.lead{color:var(--soft);margin:0 0 8px;font-size:17px}
+.roast{color:var(--claret);font-style:italic;margin:0 0 22px;font-size:15px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.price b{font-size:44px;font-weight:800;color:var(--teal);line-height:1}
+.price span{color:var(--soft)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:0 0 16px}
+section.trial{border:2px dashed var(--teal)}
+h2{font-size:20px;font-weight:800;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+h2 i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--on);display:grid;place-items:center;font-size:15px}
+label{font-weight:600;display:block;margin:0 0 6px}
+textarea,input[type=text]{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:130px;resize:vertical}
+input[type=text]{min-height:48px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+textarea:focus,input[type=text]:focus,button:focus-visible,.pick:focus-within,.file:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0}
+.file{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;cursor:pointer;min-height:44px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file b{color:var(--teal)}
+.file img{max-height:70px;max-width:120px;border-radius:8px;display:block}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.types{grid-template-columns:minmax(0,1fr)}}
+.pick{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.pick input{position:absolute;opacity:0}
+.pick strong{display:block;font-size:17px}
+.pick small{color:var(--soft);font-size:14px;line-height:1.35;display:block}
+.pick:has(input:checked){border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.code{font-size:34px;font-weight:800;letter-spacing:.08em;color:var(--claret);margin:2px 0 6px}
+.pay{display:grid;gap:8px;margin:12px 0}
+.pay div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.pay span{color:var(--soft)}
+.pay b{overflow-wrap:anywhere}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:48px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;background:var(--teal);color:var(--on)}
+button.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.small{min-height:40px;font-size:14px;padding:0 12px}
+.warn{color:var(--claret);font-size:14px;margin:10px 0 0}
+[hidden]{display:none!important}
+body.isfirst .order{display:none!important}
+body:not(.isfirst) .first{display:none!important}
+.receipt img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;margin-top:6px;-webkit-touch-callout:default}
+.msg{font-size:14px;color:var(--soft);margin:10px 0 0;min-height:1.4em}
+.notes{color:var(--soft);font-size:14px;margin:22px 4px 0;padding:0 0 0 18px}
+.notes li{margin:0 0 6px}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="first">
+<h1>2 weeks of free homework help</h1>
+<p class="lead">start your free trial first. for the next 14 days every question you send luca is free</p>
+<p class="roast">free trial, because even $1.50 was a stretch</p>
+</div>
+<div class="order">
+<h1>send luca a homework question</h1>
+<p class="lead">type your question, pick how you want it answered, pay, then send luca your receipt on discord</p>
+<p class="roast" id="roastTop">imagine paying $1.50 because the textbook was too heavy to open</p>
+<div class="price"><b>$1.50</b><span>CAD per question, any answer type</span></div>
+</div>
+
+<section class="trial">
+<h2 class="order">free for 2 weeks</h2>
+<p style="margin:0">start a free trial and every question is free for 14 days. you get a trial receipt with the exact start and end time, send it to luca first</p>
+<div class="row"><button id="startTrial" type="button">start my free trial</button><button class="ghost first" id="skip" type="button">skip, i'll pay</button></div>
+<p class="warn" id="trialWarn"></p>
+<div class="receipt" id="trialBox" hidden>
+<p class="hint"><b>to save it as a picture:</b> on a phone press and hold it and pick save, on a computer right click it and pick save image. then send it to luca on discord</p>
+<img id="trialImg" alt="your free trial receipt">
+<div class="row">
+<button class="pdfBtn" data-k="trial" type="button">save as pdf</button>
+<button class="ghost copyBtn" data-k="trial" type="button">copy receipt text</button>
+</div>
+<p class="msg" data-k="trial"></p>
+</div>
+<div class="row first" id="goOnRow" hidden><button id="goOn" type="button">next: send a question</button></div>
+</section>
+
+<section class="order">
+<h2><i>1</i>your question</h2>
+<label for="q">what's the question?</label>
+<textarea id="q" placeholder="e.g. solve 3x + 7 = 22 and show the steps"></textarea>
+<label class="file" id="qFileBox">
+<input type="file" id="qFile" accept="image/*">
+<b>add a photo of it</b><span id="qFileName">optional, if it's easier than typing</span>
+</label>
+</section>
+
+<section class="order">
+<h2><i>2</i>how do you want it answered?</h2>
+<div class="types" id="types"></div>
+<p class="hint" id="typeRoast"></p>
+</section>
+
+<section class="order">
+<h2><i>3</i>pay for it</h2>
+<div class="types" id="payWays">
+<label class="pick"><input type="radio" name="pay" value="cash" checked><strong>e transfer $1.50</strong><small>send it, then upload the screenshot</small></label>
+<label class="pick"><input type="radio" name="pay" value="trial"><strong>use my free trial</strong><small>free while your 2 weeks last</small></label>
+</div>
+
+<div id="cashPart" style="margin-top:16px">
+<p style="margin:0">your order code</p>
+<div class="code" id="code"></div>
+<p class="hint" style="margin:0 0 6px">put this code in the e transfer message so luca knows it's yours</p>
+<div class="pay">
+<div><span>amount</span><b>$1.50 CAD</b></div>
+<div><span>send to email</span><b>gohilluca@gmail.com</b></div>
+<div><span>or phone</span><b>604 830 5881</b></div>
+<div><span>message</span><b id="code2"></b></div>
+</div>
+<div class="row"><button class="ghost small" id="copyEmail" type="button">copy email</button><button class="ghost small" id="copyCode" type="button">copy code</button></div>
+<label class="file" id="shotBox">
+<input type="file" id="shot" accept="image/*">
+<b>upload your e transfer screenshot</b><span id="shotName">a screenshot of the sent e transfer or the email</span>
+</label>
+</div>
+
+<div id="trialPart" style="margin-top:16px" hidden>
+<label for="trialCode">your trial code</label>
+<input type="text" id="trialCode" autocomplete="off" placeholder="from your trial receipt">
+<p class="hint" id="trialStatus">it's on your free trial receipt. no trial yet? start one at the top</p>
+</div>
+</section>
+
+<section class="order">
+<h2><i>4</i>get your receipt</h2>
+<button id="make" type="button">make my receipt</button>
+<p class="warn" id="missing"></p>
+<div class="receipt" id="orderBox" hidden>
+<p class="hint"><b>to save it as a picture:</b> on a phone press and hold it and pick save, on a computer right click it and pick save image. then send it to luca on discord</p>
+<img id="orderImg" alt="your receipt">
+<div class="row">
+<button class="pdfBtn" data-k="order" type="button">save as pdf</button>
+<button class="ghost copyBtn" data-k="order" type="button">copy receipt text</button>
+<button class="ghost" id="again" type="button">new question</button>
+</div>
+<p class="msg" data-k="order"></p>
+</div>
+</section>
+
+<ul class="notes order">
+<li>luca can say no to a question, and if he does you get your $1.50 back</li>
+<li>your order counts once luca sees your e transfer come in, or checks your trial code</li>
+<li>nothing on this page is sent anywhere. your trial code is only remembered on this device so you don't have to retype it</li>
+</ul>
+<footer>by uDevelopment</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const TYPES=[
+ {id:'explain',name:'explain it',desc:'walks you through how to solve it',roast:'the teacher literally explained this already but ok'},
+ {id:'check',name:'check my work',desc:'tells you what you got right and what to fix',roast:'brave of you to show anyone this'},
+ {id:'hints',name:'hints only',desc:'nudges in the right direction, no answer',roast:'respect, you still want to use your own brain a little'},
+ {id:'full',name:'full answer',desc:'the answer with the working',roast:'full answer? at least pretend you tried'}
+];
+const ROASTS=[
+ 'imagine paying $1.50 because the textbook was too heavy to open',
+ 'your pencil filed a missing person report',
+ 'luca\'s brain, now available for rent',
+ 'bold of you to start this the night before',
+ 'the textbook is free btw, just saying',
+ 'your homework called, it\'s tired of waiting',
+ 'outsourcing your brain one question at a time'
+];
+const TRIAL_MS=14*24*60*60*1000;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pickRoast=()=>ROASTS[Math.floor(Math.random()*ROASTS.length)];
+$('#roastTop').textContent=pickRoast();
+$('#types').innerHTML=TYPES.map((t,i)=>`<label class="pick"><input type="radio" name="type" value="${t.id}"${i===0?' checked':''}><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small></label>`).join('');
+const curType=()=>TYPES.find(t=>t.id===document.querySelector('input[name=type]:checked').value);
+const showTypeRoast=()=>{$('#typeRoast').textContent=curType().roast};
+showTypeRoast();
+for(const r of document.querySelectorAll('input[name=type]'))r.addEventListener('change',showTypeRoast);
+
+const ABC='ABCDEFGHJKMNPQRSTUVWXYZ',NUM='23456789';
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+function newCode(p=''){let c=p;for(let i=0;i<3;i++)c+=ABC[rnd(ABC.length)];for(let i=0;i<2;i++)c+=NUM[rnd(NUM.length)];return c}
+let code=newCode(),qImg=null,shotImg=null;
+const out={trial:{pdf:null,text:'',name:''},order:{pdf:null,text:'',name:''}};
+function showCode(){$('#code').textContent=code;$('#code2').textContent=code}
+showCode();
+
+const store={get(){try{return JSON.parse(localStorage.getItem('hwTrial')||'null')}catch{return null}},set(v){try{localStorage.setItem('hwTrial',JSON.stringify(v))}catch{}}};
+
+function readImg(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>res({im,url});im.onerror=()=>{URL.revokeObjectURL(url);rej()};im.src=url})}
+function bindFile(input,nameEl,box,set){input.addEventListener('change',async()=>{const f=input.files[0];if(!f)return;try{const r=await readImg(f);set(r.im);nameEl.textContent=f.name;let t=box.querySelector('img');if(!t){t=document.createElement('img');box.appendChild(t)}t.src=r.url;t.alt=''}catch{nameEl.textContent="that file didn't open as a picture, try another"}})}
+bindFile($('#qFile'),$('#qFileName'),$('#qFileBox'),im=>qImg=im);
+bindFile($('#shot'),$('#shotName'),$('#shotBox'),im=>shotImg=im);
+
+function flash(btn,txt){const o=btn.textContent;btn.textContent=txt;setTimeout(()=>btn.textContent=o,1500)}
+async function copy(btn,text){try{await navigator.clipboard.writeText(text);flash(btn,'copied')}catch{flash(btn,"couldn't copy")}}
+$('#copyEmail').onclick=e=>copy(e.currentTarget,'gohilluca@gmail.com');
+$('#copyCode').onclick=e=>copy(e.currentTarget,code);
+
+const tz=d=>{try{return new Intl.DateTimeFormat('en-CA',{timeZoneName:'short'}).formatToParts(d).find(p=>p.type==='timeZoneName').value}catch{return''}};
+function stamp(d){return d.toLocaleString('en-CA',{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+function stampTz(d){return (stamp(d)+' '+tz(d)).trim()}
+function wrap(ctx,text,maxW){const out=[];for(const para of text.split(/\n/)){let line='';for(const w of para.split(/\s+/)){if(!w)continue;const t=line?line+' '+w:w;if(ctx.measureText(t).width<=maxW){line=t;continue}if(line)out.push(line);let rest=w;while(ctx.measureText(rest).width>maxW){let k=rest.length;while(k>1&&ctx.measureText(rest.slice(0,k)).width>maxW)k--;out.push(rest.slice(0,k));rest=rest.slice(k)}line=rest}out.push(line)}return out}
+
+async function draw(o){
+ try{await document.fonts.ready}catch{}
+ const W=1080,P=72,F='"Libre Franklin", system-ui, sans-serif';
+ const c=document.createElement('canvas'),ctx=c.getContext('2d');
+ ctx.font=`400 34px ${F}`;
+ let lines=o.question?wrap(ctx,o.question,W-P*2):[];
+ if(lines.length>40){lines=lines.slice(0,40);lines.push('(question cut short here, full text in the copied receipt)')}
+ ctx.font=`italic 400 30px ${F}`;
+ const roastLines=o.roast?wrap(ctx,o.roast,W-P*2):[];
+ const fit=(im,maxW,maxH)=>{const s=Math.min(maxW/im.naturalWidth,maxH/im.naturalHeight,1);return[im.naturalWidth*s,im.naturalHeight*s]};
+ const hasQ=o.question!=null;
+ const qDim=o.qImg?fit(o.qImg,W-P*2,700):null;
+ const sDim=o.shot?fit(o.shot,W-P*2,1300):null;
+ ctx.font=`600 32px ${F}`;
+ const rowH=o.rows.map(([k,v])=>({k,vl:wrap(ctx,v,W-P*2-260)}));
+ let H=260+rowH.reduce((a,r)=>a+64+(r.vl.length-1)*42,0)+40;
+ if(hasQ)H+=60+Math.max(lines.length,1)*46+(qDim?qDim[1]+40:0)+40;
+ if(sDim)H+=60+sDim[1]+30;
+ H+=roastLines.length*42+40+o.foot.length*40+120;
+ c.width=W;c.height=Math.ceil(H);
+ ctx.fillStyle='#fff8f5';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#0d7680';ctx.fillRect(0,0,W,220);
+ ctx.fillStyle='#ffffff';ctx.font=`600 34px ${F}`;ctx.fillText(o.title,P,86);
+ ctx.font=`800 84px ${F}`;ctx.fillText(o.code,P,180);
+ let y=290;
+ for(const r of rowH){ctx.fillStyle='#5e5450';ctx.font=`400 30px ${F}`;ctx.fillText(r.k,P,y);ctx.fillStyle='#1a1817';ctx.font=`600 32px ${F}`;ctx.textAlign='right';r.vl.forEach((l,i)=>ctx.fillText(l,W-P,y+i*42));ctx.textAlign='left';const yy=y+(r.vl.length-1)*42;ctx.fillStyle='#efc9bf';ctx.fillRect(P,yy+22,W-P*2,2);y=yy+64}
+ y+=40;
+ if(hasQ){
+  ctx.fillStyle='#990f3d';ctx.font=`800 34px ${F}`;ctx.fillText('the question',P,y);y+=56;
+  ctx.font=`400 34px ${F}`;
+  if(!lines.length){ctx.fillStyle='#5e5450';ctx.fillText('see the photo below',P,y);y+=46}
+  ctx.fillStyle='#1a1817';for(const l of lines){ctx.fillText(l,P,y);y+=46}
+  if(qDim){y+=10;ctx.drawImage(o.qImg,P,y,qDim[0],qDim[1]);y+=qDim[1]+30}
+  y+=40;
+ }
+ if(sDim){
+  ctx.fillStyle='#990f3d';ctx.font=`800 34px ${F}`;ctx.fillText('e transfer screenshot',P,y);y+=30;
+  ctx.drawImage(o.shot,P,y,sDim[0],sDim[1]);ctx.strokeStyle='#efc9bf';ctx.lineWidth=2;ctx.strokeRect(P,y,sDim[0],sDim[1]);y+=sDim[1]+70;
+ }
+ ctx.fillStyle='#990f3d';ctx.font=`italic 400 30px ${F}`;for(const l of roastLines){ctx.fillText(l,P,y);y+=42}
+ y+=30;
+ ctx.fillStyle='#5e5450';ctx.font=`400 26px ${F}`;
+ for(const l of o.foot){ctx.fillText(l,P,y);y+=40}
+ ctx.textAlign='right';ctx.fillText('by uDevelopment',W-P,H-40);ctx.textAlign='left';
+ return c;
+}
+
+const inArt=false;let dl=null;
+async function finish(k,c,text,name){
+ const jpg=c.toDataURL('image/jpeg',0.9);
+ $(k==='trial'?'#trialImg':'#orderImg').src=jpg;
+ out[k]={pdf:null,text,name};
+ if(window.jspdf){const doc=new window.jspdf.jsPDF({orientation:c.width>c.height?'l':'p',unit:'px',format:[c.width,c.height],hotfixes:['px_scaling'],compress:true});doc.addImage(jpg,'JPEG',0,0,c.width,c.height);out[k].pdf=doc.output('blob')}
+ document.querySelector(`.pdfBtn[data-k=${k}]`).hidden=!out[k].pdf||(inArt&&!dl);
+ document.querySelector(`.msg[data-k=${k}]`).textContent='';
+ const box=$(k==='trial'?'#trialBox':'#orderBox');box.hidden=false;
+ box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+
+function trialInfo(){const t=store.get();if(!t||!t.code)return null;return{code:t.code,start:new Date(t.start),end:new Date(t.start+TRIAL_MS)}}
+function refreshTrial(){
+ const t=trialInfo();
+ if(t){const left=t.end-Date.now();
+  $('#trialCode').value=t.code;
+  $('#trialStatus').textContent=left>0?`trial active until ${stampTz(t.end)}`:`your trial ended ${stampTz(t.end)}, back to paying like everyone else`;
+  $('#startTrial').textContent='show my trial receipt again';
+ }
+}
+refreshTrial();
+const seen=()=>{try{return localStorage.getItem('hwSeen')==='1'}catch{return false}};
+const markSeen=()=>{try{localStorage.setItem('hwSeen','1')}catch{}};
+function toOrder(){markSeen();document.body.classList.remove('isfirst');const t=trialInfo();if(t&&t.end>Date.now()){document.querySelector('input[name=pay][value=trial]').checked=true;$('#cashPart').hidden=true;$('#trialPart').hidden=false}window.scrollTo({top:0})}
+if(!trialInfo()&&!seen())document.body.classList.add('isfirst');else toOrder();
+$('#skip').onclick=toOrder;$('#goOn').onclick=toOrder;
+
+async function makeTrialReceipt(t){
+ const c=await draw({title:'free trial receipt',code:t.code,rows:[['trial started',stampTz(t.start)],['trial ends',stampTz(t.end)],['length','2 weeks (14 days)'],['price','$0.00 CAD'],['questions','free until the trial ends']],roast:'free trial, because even $1.50 was a stretch',foot:['send this to luca on discord before your first free question','after the trial ends it\'s $1.50 CAD a question']});
+ await finish('trial',c,[`free trial receipt`,`trial code: ${t.code}`,`started: ${stampTz(t.start)}`,`ends: ${stampTz(t.end)}`,`length: 2 weeks (14 days)`,`price: $0.00 CAD`].join('\n'),`free trial ${t.code}.pdf`);
+}
+$('#startTrial').onclick=async()=>{
+ const btn=$('#startTrial');btn.disabled=true;
+ try{
+  let t=trialInfo();
+  if(!t){const now=Date.now();const v={code:newCode('FT'),start:now};store.set(v);t={code:v.code,start:new Date(now),end:new Date(now+TRIAL_MS)}}
+  refreshTrial();$('#goOnRow').hidden=false;$('#skip').hidden=true;await makeTrialReceipt(t);$('#trialWarn').textContent='';
+ }catch(e){$('#trialWarn').textContent="couldn't make the trial receipt, try again"}
+ btn.disabled=false;
+};
+
+function payWay(){return document.querySelector('input[name=pay]:checked').value}
+for(const r of document.querySelectorAll('input[name=pay]'))r.addEventListener('change',()=>{const tr=payWay()==='trial';$('#cashPart').hidden=tr;$('#trialPart').hidden=!tr});
+
+$('#make').onclick=async()=>{
+ const question=$('#q').value.trim();const way=payWay();
+ const tcode=$('#trialCode').value.trim().toUpperCase();
+ const miss=[];if(!question&&!qImg)miss.push('type your question or add a photo of it');
+ if(way==='cash'&&!shotImg)miss.push('upload your e transfer screenshot');
+ if(way==='trial'&&!tcode)miss.push('your trial code');
+ const t=trialInfo();
+ if(way==='trial'&&t&&tcode===t.code&&t.end<=Date.now()){$('#missing').textContent='your free trial already ended, so this one is $1.50. pick e transfer instead';return}
+ $('#missing').textContent=miss.length?'still need: '+miss.join(' and '):'';
+ if(miss.length)return;
+ const type=curType();const now=new Date();const roast=pickRoast();
+ const btn=$('#make');btn.disabled=true;btn.textContent='summoning a smarter person…';
+ try{
+  let o,text;
+  if(way==='cash'){
+   o={title:'homework question receipt',code,rows:[['date',stampTz(now)],['order code',code],['answer type',type.name],['price','$1.50 CAD'],['paid to','gohilluca@gmail.com']],question,qImg,shot:shotImg,roast,foot:['luca confirms your order once he sees the e transfer','if he says no to the question, you get your $1.50 back']};
+   text=[`homework question receipt`,`order code: ${code}`,`date: ${stampTz(now)}`,`answer type: ${type.name}`,`price: $1.50 CAD, e transfer to gohilluca@gmail.com`,`question: ${question||'(see photo)'}`,qImg?'question photo: in the receipt image':'',`e transfer screenshot: in the receipt image`].filter(Boolean).join('\n');
+  }else{
+   const known=t&&t.code===tcode;
+   const rows=[['date',stampTz(now)],['order code',code],['answer type',type.name],['price','free trial'],['trial code',tcode]];
+   if(known)rows.push(['trial ends',stampTz(t.end)]);
+   o={title:'homework question receipt',code,rows,question,qImg,roast,foot:['luca checks your trial code against your trial receipt','free questions stop when the trial ends']};
+   text=[`homework question receipt`,`order code: ${code}`,`date: ${stampTz(now)}`,`answer type: ${type.name}`,`price: free trial`,`trial code: ${tcode}`,known?`trial ends: ${stampTz(t.end)}`:'',`question: ${question||'(see photo)'}`,qImg?'question photo: in the receipt image':''].filter(Boolean).join('\n');
+  }
+  await finish('order',await draw(o),text,`receipt ${code}.pdf`);
+ }catch(e){$('#missing').textContent="couldn't make the receipt, try a smaller screenshot"}
+ btn.disabled=false;btn.textContent='make my receipt';
+};
+
+for(const b of document.querySelectorAll('.pdfBtn'))b.onclick=async()=>{
+ const k=b.dataset.k,o=out[k],msg=document.querySelector(`.msg[data-k=${k}]`);
+ if(!o.pdf)return;
+ if(inArt){
+  if(!dl){msg.textContent="this page can't save files here, so press and hold the receipt picture or screenshot it instead";return}
+  try{await dl.save({filename:o.name,data:o.pdf});msg.textContent='saved'}catch(e){msg.textContent=e&&e.code==='declined'?'not saved':"couldn't save it here, press and hold the receipt picture instead"}
+ }else{const a=document.createElement('a');a.href=URL.createObjectURL(o.pdf);a.download=o.name;document.body.appendChild(a);a.click();a.remove();msg.textContent='saved to your downloads'}
+};
+for(const b of document.querySelectorAll('.copyBtn'))b.onclick=()=>copy(b,out[b.dataset.k].text);
+$('#again').onclick=()=>{code=newCode();showCode();qImg=null;shotImg=null;out.order={pdf:null,text:'',name:''};$('#q').value='';for(const id of['qFile','shot'])$('#'+id).value='';for(const b of['#qFileBox','#shotBox']){const i=$(b).querySelector('img');if(i)i.remove()}$('#qFileName').textContent="optional, if it's easier than typing";$('#shotName').textContent='a screenshot of the sent e transfer or the email';$('#orderBox').hidden=true;$('#missing').textContent='';$('#roastTop').textContent=pickRoast();refreshTrial();window.scrollTo({top:0})};
+}
+</script>
+</body>
+</html>
